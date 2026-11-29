@@ -1,3 +1,4 @@
+
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
@@ -37,89 +38,27 @@ const material = new THREE.MeshBasicMaterial({
 const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
 
-// temporary floor
-const floorGeometry = new THREE.PlaneGeometry(20, 20);
-
-const floorMaterial = new THREE.MeshStandardMaterial({
-    color: 0x4a101c,
-    side: THREE.DoubleSide
-});
-
-const floor = new THREE.Mesh(floorGeometry, floorMaterial);
-floor.rotation.x = -Math.PI / 2;
-floor.position.y = -2;
-scene.add(floor);
-
-// temporary walls
-const wallGeometry = new THREE.PlaneGeometry(20, 10);
-
-const wallMaterial = new THREE.MeshStandardMaterial({
-    color: 0x300812,
-    side: THREE.DoubleSide
-});
-
-// keeping this here for now, but using the sculpt instead
-const baseBackWall = new THREE.Mesh(wallGeometry, wallMaterial);
-baseBackWall.position.z = -10.5;
-baseBackWall.position.y = 3;
-// scene.add(baseBackWall);
-
-// imported ZBrush wall
+// importing the full flesh room
 const loader = new GLTFLoader();
 
 loader.load(
-    "models/flesh_wall_colored.glb",
+    "models/flesh_room.glb",
     function(model) {
-        const backWall = model.scene;
+        const fleshRoom = model.scene;
 
-        // wall was sculpted from the side in ZBrush
-        backWall.rotation.y = -Math.PI / 2;
+        // I already sized and positioned the walls in Blender
+        // so I shouldn't need to resize each wall in the script anymore
+        scene.add(fleshRoom);
 
-        // trying to fit the sculpt to the back of the room
-        const box = new THREE.Box3().setFromObject(backWall);
-        const size = new THREE.Vector3();
-        box.getSize(size);
-
-        backWall.scale.set(
-            20 / size.x,
-            10 / size.y,
-            20 / size.x
-        );
-
-        // center the wall after resizing
-        const newBox = new THREE.Box3().setFromObject(backWall);
-        const center = new THREE.Vector3();
-        newBox.getCenter(center);
-
-        backWall.position.set(
-            -center.x,
-            3 - center.y,
-            -10 - center.z
-        );
-
-        scene.add(backWall);
+        console.log("Flesh room loaded!");
     },
     undefined,
     function(error) {
-        console.error("Wall model could not load:", error);
+        console.error("Room model could not load:", error);
     }
 );
 
-// left wall
-const leftWall = new THREE.Mesh(wallGeometry, wallMaterial);
-leftWall.rotation.y = Math.PI / 2;
-leftWall.position.x = -10;
-leftWall.position.y = 3;
-scene.add(leftWall);
-
-// right wall
-const rightWall = new THREE.Mesh(wallGeometry, wallMaterial);
-rightWall.rotation.y = Math.PI / 2;
-rightWall.position.x = 10;
-rightWall.position.y = 3;
-scene.add(rightWall);
-
-// lighting, might change this after importing the full room
+// lighting, might adjust this depending on how the room looks
 const ambientLight = new THREE.AmbientLight(0xffffff, 2);
 scene.add(ambientLight);
 
@@ -192,7 +131,8 @@ window.addEventListener("blur", function() {
 // movement should stay the same speed even if FPS changes
 const clock = new THREE.Clock();
 
-// temporary limits so the player can't walk out of the room
+// limits so the player can't walk out of the room
+// might need to adjust this after testing the new model
 const roomLimit = 9.5;
 
 function animate() {
@@ -235,7 +175,7 @@ function animate() {
         Math.sin(yaw) * sideways
     ) * speed * delta;
 
-    // keep the player inside the temporary room
+    // keep the player inside the room
     camera.position.x = THREE.MathUtils.clamp(
         camera.position.x,
         -roomLimit,

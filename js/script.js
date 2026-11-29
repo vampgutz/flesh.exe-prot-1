@@ -35,6 +35,23 @@ const material = new THREE.MeshBasicMaterial({
     color: 0x990033
 });
 
+// dark enclosure behind the flesh room
+// added this to hide the gaps between the sculpted walls
+const enclosureGeometry = new THREE.BoxGeometry(24, 14, 24);
+
+const enclosureMaterial = new THREE.MeshStandardMaterial({
+    color: 0x300810,
+    side: THREE.BackSide
+});
+
+const enclosure = new THREE.Mesh(
+    enclosureGeometry,
+    enclosureMaterial
+);
+
+enclosure.position.set(0, 3, 0);
+scene.add(enclosure);
+
 const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
 
@@ -59,7 +76,7 @@ loader.load(
 );
 
 // lighting, might adjust this depending on how the room looks
-const ambientLight = new THREE.AmbientLight(0xffffff, 2);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
 scene.add(ambientLight);
 
 // red light for the breathing effect

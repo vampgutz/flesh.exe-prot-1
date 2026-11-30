@@ -58,6 +58,44 @@ scene.add(cube);
 // importing the full flesh room
 const loader = new GLTFLoader();
 
+// importing my placeholder computer model
+loader.load(
+    "models/flesh_computer.glb",
+    function(model) {
+        const computer = model.scene;
+
+        // checking the size of the imported model
+        const box = new THREE.Box3().setFromObject(computer);
+        const size = new THREE.Vector3();
+        box.getSize(size);
+
+        // resizing the computer without stretching its proportions
+        const scale = 4 / Math.max(size.x, size.y, size.z);
+        computer.scale.multiplyScalar(scale);
+
+        // checking the dimensions again after resizing
+        const newBox = new THREE.Box3().setFromObject(computer);
+        const center = new THREE.Vector3();
+        newBox.getCenter(center);
+
+        // center the computer and place it on the floor
+        computer.position.x -= center.x;
+        computer.position.y += -1 - newBox.min.y;
+        computer.position.z -= center.z;
+
+        scene.add(computer);
+
+        // hide the cube but keep it for the interaction code
+        cube.visible = false;
+
+        console.log("Computer model loaded!");
+    },
+    undefined,
+    function(error) {
+        console.error("Computer model could not load:", error);
+    }
+);
+
 loader.load(
     "models/flesh_room.glb",
     function(model) {

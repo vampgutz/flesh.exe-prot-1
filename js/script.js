@@ -158,8 +158,10 @@ let gameStarted = false;
 let dialogueOpen = false;
 
 // starting the experience
+
 start.addEventListener("click", function() {
     intro.hidden = true;
+    intro.style.display = "none";
     gameStarted = true;
 
     renderer.domElement.requestPointerLock();

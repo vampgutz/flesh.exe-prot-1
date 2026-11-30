@@ -2,8 +2,122 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>FLESH.EXE</title>
 
-    <link rel="stylesheet"
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- importing Three.js and the loader for my models -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- information displayed while walking around -->
+    <div id="hud">
+        <h1>FLESH.EXE</h1>
+        <p>CONTAINMENT SYSTEM // ONLINE</p>
+        <p>WASD — MOVE | MOUSE — LOOK | E — INTERACT</p>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div id="interactionMessage">
+        [ PRESS E TO INTERACT ]
+    </div>
+
+    <!-- introduction screen before entering the room -->
+    <div id="intro" class="overlay">
+
+        <section class="panel">
+
+            <p class="status">
+                SYSTEM BOOT // ORGANIC HOST DETECTED
+            </p>
+
+            <h2 class="logo">FLESH.EXE</h2>
+
+            <p>Something is awake beneath the surface.</p>
+
+            <p>
+                WASD to move. Mouse to look. E to communicate.
+                <br>
+                Escape releases the mouse. Click the room to resume.
+            </p>
+
+            <button id="start">
+                [ ESTABLISH CONNECTION ]
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- dialogue is hidden until the player interacts with the computer -->
+    <div id="dialogueBox" class="overlay" hidden>
+
+        <section class="panel">
+
+            <p class="status">
+                FLESH.EXE // CONNECTION ESTABLISHED
+            </p>
+
+            <!-- the responses will be filled in through javascript -->
+            <div id="computerResponse" aria-live="polite"></div>
+
+            <!-- each question has a number so I can connect it to its responses in javascript -->
+            <div id="questions">
+
+                <button data-question="0">
+                    Who are you?
+                </button>
+
+                <button data-question="1">
+                    Where am I?
+                </button>
+
+                <button data-question="2">
+                    Can I leave?
+                </button>
+
+                <button data-question="3">
+                    Are you alive?
+                </button>
+
+                <button data-question="4">
+                    Who made you?
+                </button>
+
+                <button data-question="5">
+                    What do you want from me?
+                </button>
+
+            </div>
+
+            <button id="closeDialogue">
+                [ DISCONNECT ]
+            </button>
+
+        </section>
+
+    </div>
+
+    <!-- using this div for the CRT screen effects in CSS -->
+    <div id="crt" aria-hidden="true"></div>
+
+</div>
+
+<script type="module" src="js/script.js"></script>
+
+</body>
+</html>

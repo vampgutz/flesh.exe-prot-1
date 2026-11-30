@@ -99,7 +99,7 @@ canvas {
 
 /* makes sure the hidden attribute overrides the flex display */
 .overlay[hidden] {
-    display: none;
+    display: none !important;
 }
 
 /* the terminal window */

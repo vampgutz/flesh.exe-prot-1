@@ -113,7 +113,7 @@ loader.load(
 
         // placing the computer in the middle of the room
         computer.position.x -= center.x;
-        computer.position.y += -1 - newBox.min.y;
+        computer.position.y += -2 - newBox.min.y;
         computer.position.z -= center.z;
 
         scene.add(computer);
@@ -250,7 +250,7 @@ const clock = new THREE.Clock();
 const roomLimit = 9.5;
 
 // distance the player has to stay away from the computer
-const computerRadius = 2.3;
+const computerRadius = 3;
 
 // main animation loop
 function animate() {

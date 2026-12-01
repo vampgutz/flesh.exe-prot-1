@@ -131,6 +131,39 @@ loader.load(
     }
 );
 
+// creating wires that connect the ceiling to the computer
+const wireMaterial = new THREE.MeshStandardMaterial({
+    color: 0x160d12,
+    roughness: 0.8
+});
+
+// each wire has a different starting and ending position
+for (let i = 0; i < 6; i++) {
+
+    const offset = (i - 2.5) * 0.45;
+
+    // using a curve instead of a straight line so the wires bend naturally
+    const wireCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(offset * 3, 8, -3),
+        new THREE.Vector3(offset * 2, 6, -3.5),
+        new THREE.Vector3(offset * 1.5, 4.5, -2.8),
+        new THREE.Vector3(offset, 2.5, -2)
+    ]);
+
+    // TubeGeometry gives the curve thickness so it becomes a 3D wire
+    const wireGeometry = new THREE.TubeGeometry(
+        wireCurve,
+        32,
+        0.045,
+        6,
+        false
+    );
+
+    const wire = new THREE.Mesh(wireGeometry, wireMaterial);
+
+    scene.add(wire);
+}
+
 // lighting
 const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
 scene.add(ambientLight);

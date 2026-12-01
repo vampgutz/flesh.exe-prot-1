@@ -45,10 +45,10 @@ cube.position.z = -2;
 scene.add(cube);
 
 // dark enclosure behind the flesh room
-const enclosureGeometry = new THREE.BoxGeometry(24, 14, 24);
+const enclosureGeometry = new THREE.BoxGeometry(20.5, 10.5, 20.5);
 
 const enclosureMaterial = new THREE.MeshStandardMaterial({
-    color: 0x300810,
+    color: 0x85404a,
     side: THREE.BackSide
 });
 

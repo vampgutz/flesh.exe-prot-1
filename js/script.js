@@ -99,7 +99,7 @@ loader.load(
             return;
         }
 
-        const scale = 4 / largestSide;
+        const scale = 6 / largestSide;
         computer.scale.multiplyScalar(scale);
 
         // change this if the computer is facing the wrong way

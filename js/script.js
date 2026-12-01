@@ -140,21 +140,21 @@ const wireMaterial = new THREE.MeshStandardMaterial({
 // each wire has a different starting and ending position
 for (let i = 0; i < 6; i++) {
 
-    const offset = (i - 2.5) * 0.45;
-
+    const offset = (i - 2.5) * 0.25;
+    
     // using a curve instead of a straight line so the wires bend naturally
     const wireCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(offset * 3, 8, -3),
-        new THREE.Vector3(offset * 2, 6, -3.5),
-        new THREE.Vector3(offset * 1.5, 4.5, -2.8),
-        new THREE.Vector3(offset, 2.5, -2)
+        new THREE.Vector3(offset * 5, 9, -3),
+new THREE.Vector3(offset * 3 + Math.sin(i) * 0.8, 6, -3.8),
+new THREE.Vector3(offset + Math.cos(i) * 0.5, 4.5, -2.5),
+new THREE.Vector3(offset - 0.5, 1.8, -2)
     ]);
 
     // TubeGeometry gives the curve thickness so it becomes a 3D wire
     const wireGeometry = new THREE.TubeGeometry(
         wireCurve,
         32,
-        0.045,
+       0.065,
         6,
         false
     );

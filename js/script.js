@@ -114,7 +114,7 @@ loader.load(
         // placing the computer in the middle of the room
         computer.position.x -= center.x;
         computer.position.y += -2 - newBox.min.y;
-        computer.position.z -= center.z;
+        computer.position.z -= center.z + 2;
 
         scene.add(computer);
 

@@ -81,7 +81,7 @@ loader.load(
 
 // importing the computer
 loader.load(
-    "models/flesh_computer.glb",
+    "models/flesh_computer2.glb",
     function(model) {
         const computer = model.scene;
 

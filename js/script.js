@@ -41,6 +41,7 @@ const material = new THREE.MeshBasicMaterial({
 });
 
 const cube = new THREE.Mesh(geometry, material);
+cube.position.z = -2;
 scene.add(cube);
 
 // dark enclosure behind the flesh room

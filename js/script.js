@@ -131,7 +131,7 @@ loader.load(
 );
 
 // lighting
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
 scene.add(ambientLight);
 
 // red light for the breathing effect
